@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: #C8A2C8; /* Changed to lilac */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+        .container {
+            text-align: center;
+            color: #fff;
+            z-index: 1;
+            padding: 20px;
+            max-width: 90%;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: clamp(2rem, 8vw, 2.5rem);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: bounce 1s infinite;
+            margin: 0;
+        }
+        p {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            margin: 15px 0;
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #f39c12;
+            opacity: 0.8;
+            animation: fall 5s linear infinite;
+            left: clamp(0px, calc(100vw * var(--left)), calc(100vw - 8px));
+        }
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.3);
+            opacity: 1;
+            animation: float var(--duration) linear infinite;
+            left: clamp(0px, calc(100vw * var(--left)), calc(100vw - 40px));
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            width: 2px;
+            height: 15px;
+            background: #333;
+            transform: translateX(-50%);
+        }
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 1;
+            animation: explode 1.5s ease-out forwards;
+            left: clamp(0px, calc(100vw * var(--centerX)), calc(100vw - 8px));
+            top: clamp(0px, calc(100vh * var(--centerY)), calc(100vh - 8px));
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(calc(50px * var(--sway))); opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+        }
+        .spotify-player {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            width: clamp(200px, 80%, 300px);
+            box-sizing: border-box;
+        }
+        .play-button {
+            background: #ff4d4d;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            cursor: pointer;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .play-button:hover {
+            transform: scale(1.05);
+            background: #e63939;
+        }
+        .spotify-note {
+            color: #fff;
+            font-size: clamp(0.7rem, 3vw, 0.8rem);
+            margin-bottom: 5px;
+            text-align: right;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        .debug-note {
+            color: #fff;
+            font-size: clamp(0.6rem, 2.5vw, 0.7rem);
+            position: fixed;
+            bottom: 5px;
+            left: 5px;
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 8px;
+            border-radius: 5px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+                max-width: 100%;
+            }
+            .spotify-player {
+                bottom: 5px;
+                right: 5px;
+                width: 90%;
+                align-items: center;
+            }
+            .play-button {
+                width: 100%;
+                text-align: center;
+            }
+            .spotify-note {
+                text-align: center;
+            }
+            .balloon {
+                width: 35px;
+                height: 50px;
+            }
+            .balloon::after {
+                bottom: -10px;
+                height: 10px;
+            }
+            .confetti, .firework {
+                width: 6px;
+                height: 6px;
+                animation-duration: 4s;
+            }
+            .firework {
+                animation-duration: 1.2s;
+            }
+            .spotify-player iframe {
+                width: 100%;
+                max-width: 100%;
+                height: 152px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Birthday,OMO!</h1>
+        <p>wishing you a day filled with laugher,love,and all the things that make you happiest God bless you always ;) </p>
+    </div>
+    <div class="spotify-player">
+        <p class="spotify-note">Log in to Spotify and click play below for the full song!</p>
+        <button class="play-button" onclick="playSpotify()">Play Song!</button>
+        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5jTIePmUbBUVjJnpZeGiM3?utm_source=generator" width="80%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="debug-note">Note: Spotify playback may require user interaction due to browser restrictions.</div>
+    <script>
+        function createConfetti() {
+            if (window.innerWidth <= 600) {
+                if (Math.random() > 0.5) return; // Reduce confetti frequency on mobile
+            }
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.setProperty('--left', Math.random());
+            confetti.style.background = `hsl(${Math.random() * 360}, 70%, 50%)`;
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5000);
+        }
+        function createBalloon() {
+            const duration = Math.random() * 4 + 6; // 6-10 seconds
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.setProperty('--left', Math.random());
+            balloon.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            balloon.style.setProperty('--duration', `${duration}s`);
+            balloon.style.setProperty('--sway', Math.random() * 2 - 1);
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), duration * 1000);
+        }
+        function createFirework() {
+            if (window.innerWidth <= 600) {
+                if (Math.random() > 0.7) return; // Reduce firework frequency on mobile
+            }
+            const fireworkContainer = document.createElement('div');
+            const centerX = Math.random();
+            const centerY = Math.random();
+            for (let i = 0; i < 8; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.setProperty('--centerX', centerX);
+                firework.style.setProperty('--centerY', centerY);
+                firework.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+                const angle = (i / 8) * 360;
+                const distance = Math.random() * 80 + 40;
+                firework.style.setProperty('--x', `${Math.cos(angle * Math.PI / 180) * distance}px`);
+                firework.style.setProperty('--y', `${Math.sin(angle * Math.PI / 180) * distance}px`);
+                fireworkContainer.appendChild(firework);
+            }
+            document.body.appendChild(fireworkContainer);
+            setTimeout(() => fireworkContainer.remove(), 1500);
+        }
+        function playSpotify() {
+            const iframe = document.querySelector('.spotify-player iframe');
+            iframe.contentWindow.postMessage('play', '*');
+            // Note: User may need to click the Spotify player's play button
+        }
+        setInterval(createConfetti, 200);
+        setInterval(createBalloon, 800);
+        setInterval(createFirework, 3000);
+    </script>
+</body>
+</html>
